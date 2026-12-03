@@ -15,9 +15,17 @@ const LINE =
 
 const MAX_CHARS = 200;
 
+// The gate counts characters, so count code points rather than UTF-16
+// units: the two agree on plain ASCII, and the code-point count stays
+// honest if the line ever gains a character outside the basic plane.
+function countChars(text: string): number {
+  return Array.from(text).length;
+}
+
 function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("gate: empty entry");
-  if (text.length > MAX_CHARS) throw new Error(`gate: ${text.length} chars, max ${MAX_CHARS}`);
+  const size = countChars(text);
+  if (size > MAX_CHARS) throw new Error(`gate: ${size} chars, max ${MAX_CHARS}`);
   if (text.includes("\n") || text.includes("\r")) throw new Error("gate: must be one line");
 }
 
